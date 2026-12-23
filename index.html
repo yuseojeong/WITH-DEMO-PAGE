@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WITH 데모 페이지</title>
+<style>
+  body { font-family: "Pretendard", "Malgun Gothic", sans-serif; max-width: 760px; margin: 48px auto; padding: 0 20px; color: #1f2328; line-height: 1.6; }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  .desc { color: #59636e; margin-top: 0; }
+  .demo { border: 1px solid #d1d9e0; border-radius: 8px; padding: 18px 22px; margin-top: 24px; }
+  .demo h2 { font-size: 18px; margin: 0 0 10px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 8px 6px; border-top: 1px solid #eef1f4; font-size: 15px; }
+  th { color: #59636e; font-weight: 600; border-top: none; }
+  a { color: #0969da; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .latest { font-size: 12px; background: #dafbe1; color: #1a7f37; border-radius: 10px; padding: 1px 8px; margin-left: 6px; }
+</style>
+</head>
+<body>
+<h1>WITH 데모 페이지</h1>
+<p class="desc">프로젝트별 데모와 버전 목록</p>
+
+<!-- 데모 목록: 새 데모·버전은 여기에 추가 (최신 버전이 위) -->
+<div class="demo">
+  <h2>한국데이터산업진흥원 영문 홈페이지 기획안</h2>
+  <table>
+    <tr><th>버전</th><th>날짜</th><th>링크</th></tr>
+    <tr><td>v0.2<span class="latest">최신</span></td><td>2026-12-15</td><td><a href="kdata-en/v0.2.html">kdata-en/v0.2.html</a></td></tr>
+    <tr><td>v0.1</td><td>2026-12-15</td><td><a href="kdata-en/v0.1.html">kdata-en/v0.1.html</a></td></tr>
+  </table>
+  <p style="margin:10px 0 0;font-size:14px;color:#59636e">최신 버전 고정 주소: <a href="kdata-en/">kdata-en/</a></p>
+</div>
+</body>
+</html>
