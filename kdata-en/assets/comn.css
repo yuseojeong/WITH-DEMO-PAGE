@@ -1,0 +1,685 @@
+@charset "utf-8";
+/* 스카이블루 : #079ee2 , 블루 : #004a9a , 그린 : #6aa507  */
+
+html.lock	{overflow:hidden;}
+/* PC */
+@media only screen and (min-width: 960px) {
+
+.web		{display:block !important;}
+.mobile		{display:none}
+.tablet		{display:none}
+
+/* GNB 본문바로가기 */
+#quick_Index									{height:0; z-index:1000000000;}
+#quick_Index a									{display: block; position: absolute; left: 0; top: -100px; width: 100%; height: 1px; text-align: center}
+#quick_Index a:focus,#quick_Index a:active		{position: absolute; top: 0; z-index: 120; height: 45px; padding: 10px 0; font-size: 1.4em; font-weight: 700; color: #245396; background: #fff;}
+
+#wrap		{width:100%; position:relative; z-index:5; padding-top:105px;}
+.Main#wrap	{padding-top:0;}
+.all_top	{display:none !important; position:fixed; width:80px; right:30px; bottom:50%; margin-bottom:-35px;  z-index:999; font-size:0;}
+
+/* 헤더 */
+header								{width:100%; background:#fff; height:105px; position:absolute; top:0; left:0; z-index:9999; transition:ease-in-out 0.3s;}
+header.open							{box-shadow:3px 8px 8px rgba(0, 0, 0, 0.1); background:#fff !important;}
+header::before						{position:absolute; opacity:0; z-index:-1; left:0; top:105px; content:''; wdith:100%; height:1px; background:#fff;}
+header::after						{position:absolute; opacity:0; z-index:-1; left:0; top:105px; content:''; width:370px; height:calc(100% - 105px); background:#004a9a url('depth_tit.png') no-repeat right bottom; }
+header.open::before,
+header.open::after					{opacity:1;}
+header .head						{width:100%; position:relative; padding:0 50px; margin:0 auto; display:table;}
+header .head h1						{vertical-align:middle;}
+header .head h1 a					{display:block; font-size:0; width:300px; height:25px; background:url('logo.png')no-repeat 50% 50%/100%; position:absolute; left:35px; top:38px; }
+
+header .head ul.h_menu								{display:table-cell; text-align:center;  vertical-align:middle; padding-left:80px;}
+header .head ul.h_menu > li							{display:inline-block; padding:0 25px;}
+header .head ul.h_menu > li p.depth01 a				{position:relative; display:inline-block; font:600 19px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#222; padding:40px 0; transition:0.3s;}
+header .head ul.h_menu > li p.depth01 a.on::before	{position:absolute; content:''; width:15px; height:10px; background:url('h_menu.png') no-repeat 50% 50%; left:50%; margin-left:-7px; bottom:20px;}
+header .head ul.h_menu > li p.depth01 a.on,
+header .head ul.h_menu > li p.depth01 a:hover,
+header .head ul.h_menu > li p.depth01 a:focus,
+header .head ul.h_menu > li p.depth01.active a		{color:#079ee2 !important;}
+header .head ul.h_menu > li div.openMenu			{display:none; overflow:hidden;border-top:1px solid #ddd; position:absolute; top:105px; left:50%; transform:translateX(-50%); z-index:10;}
+
+.menuBox									{display:table; width:100%; padding:0 50px; margin:0 auto; table-layout:fixed;}
+.menuBox .depth_tit							{position:relative; height:100%; display:table-cell; vertical-align:top; text-align:right; padding:60px 50px 60px 0; width:320px; font:700 30px/34px "Open Sans", "Noto Sans KR", sans-serif; color:#fff;}
+.menuBox .depth_tit::before					{position:absolute; content:''; z-index:-1; left:0; top:0; width:320px; height:100%;}
+.menuBox .depth_tit span					{display:block; margin-top:25px; font:400 17px/27px "Open Sans", "Noto Sans KR", sans-serif;}
+.menuBox .depth_list_wrap					{display:table-cell; vertical-align:top; width:auto; table-layout:fixed; padding:10px 30px; text-align:left; z-index:2;}
+.menuBox ul.depth_list						{display:flex; flex-wrap:wrap; padding:20px 30px;}
+.menuBox ul.depth_list > li					{width:24%; margin-right:1%}
+.menuBox ul.depth_list > li:last-child		{margin-right:0;}
+.menuBox ul.depth_list > li:nth-child(n+5)	{margin-top:20px;}
+.menuBox ul.depth_list li > a				{padding:10px; text-align:center; vertical-align:top; font:500 17px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#222; position:relative; border:solid 1px #ddd; border-radius:5px; background:#fff; display:block; transition:all .2s;}
+.menuBox ul.depth_list li > a:hover			{color:#079ee2; border:solid 1px #079ee2;}
+.menuBox ul.depth_list li > ul				{margin-top:10px; overflow:hidden; padding-left:10px;}
+.menuBox ul.depth_list li ul ol				{padding-left:10px; position:relative; margin:7px 0;}
+.menuBox ul.depth_list li ul ol::before		{position:absolute; content:''; width:3px; height:5px; background:#ddd; left:0; top:10px; }
+.menuBox ul.depth_list li ul ol a			{font:500 16px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#666; letter-spacing:-1.5px;}
+.menuBox ul.depth_list li ul ol a:hover,
+.menuBox ul.depth_list li ul ol a:focus		{color:#079ee2;}
+
+header .head div.hl_menu											{display:table-cell; width:25px; vertical-align:middle;}
+header .head div.hl_menu .ham_full									{display:inline-block; vertical-align:middle;}
+header .head div.hl_menu .ham_full .ham								{position:absolute; right:50px; top:42px;}
+header .head div.hl_menu .ham_full .ham button						{display:block; border:none; cursor:pointer; background:transparent;}
+header .head div.hl_menu .ham_full .ham button span					{display:block; width:16px; height:3px; background:#333; margin-bottom:4px; transition:all .2s;}
+header .head div.hl_menu .ham_full .ham button span:nth-child(2)	{width:23px; background:#079ee2;}
+header .head div.hl_menu .ham_full .ham button span:last-child		{width:19px; margin-bottom:0px;}
+header .head div.hl_menu .ham_full .ham button:hover span,
+header .head div.hl_menu .ham_full .ham button:focus span			{background:#079ee2 !important;}
+
+.Main								{position:relative;}
+.Main header						{background:transparent;}
+.Main header .head					{border-bottom:solid 1px rgba(255,255,255,0.1)}
+.Main header .head h1 a				{background:url('logo_w.png')no-repeat 50% 50%/100%; }
+.Main header .head ul.h_menu > li p.depth01 a				{color:#fff;}
+.Main header .head div.hl_menu .ham_full .ham button span	{background:#fff;}
+
+.Main header:hover						{background:#fff;}
+.Main header:hover .head h1 a			{background:url('logo.png')no-repeat 50% 50%/100%;}
+.Main header:hover .head ul.h_menu > li p.depth01 a							{color:#222;}
+.Main header:hover .head div.hl_menu .ham_full .ham button span				{background:#333}
+.Main header:hover .head div.hl_menu .ham_full .ham button span:nth-child(2){background:#079ee2;}
+
+header.open .head h1 a			{background:url('logo.png')no-repeat 50% 50%/100%;}
+header.open .head ul.h_menu > li p.depth01 a	{color:#222}
+header.open .head div.hl_menu .ham_full .ham button span	{background:#333;}
+header.open .head div.hl_menu .ham_full .ham button span:nth-child(2){background:#079ee2 !important;}
+
+#open_full_menu							{display:none; position:fixed; top:0; left:0; z-index:15; width:100%; background:#fff; text-align:left; table-layout:fixed;}
+#open_full_menu	h2						{text-align:center; font: 500 32px/35px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#079ee2; margin-bottom:50px;}
+#open_full_menu button					{position:absolute; font-size:0; top:0px; right:50px; width:90px; height:90px; padding:25px 30px; display:block; border:none; cursor:pointer; background:#079ee2 url('pop_close.png')no-repeat 50% 50%; font-size:0;}
+
+#open_full_menu	.fullbox								{width:100%; max-width:1380px; margin:0 auto; padding:50px 50px 100px 50px; position:relative;}
+#open_full_menu	.fullbox ul.menulist					{width:100%; height:100%; overflow-y:scroll;}
+#open_full_menu	.fullbox ul.menulist > li				{margin-bottom:50px;}
+#open_full_menu	.fullbox ul.menulist > li .dep01		{width:100%; padding-left:5px; font:500 26px/35px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#333;}
+#open_full_menu	.fullbox ul.menulist > li .dep01 a		{cursor:default; width:100%; padding-left:5px; font:500 26px/35px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#333;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02						{width:97%; padding: 0 5px; display:grid !important; grid-template-columns: repeat(4, minmax(0,1fr)); gap:50px 15px; margin-top:20px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p				{}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a				{display:block; border:solid 1px #ddd; border-radius:5px; padding:10px 10px; font:600 18px/30px "Open Sans", "Noto Sans KR", sans-serif; color:#222; text-align:center; transition:all .2s;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a:hover,
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a:focus		{border-color:#079ee2; color:#079ee2;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul				{width:100%; display:block;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul ol			{margin-top:9px; padding-left:15px; position:relative;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul ol::before	{position:absolute; content:""; width:3px; height:5px; background:#ddd; left:5px; top:10px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul ol a			{font:500 16px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#555; transition:all .2s;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul ol a:hover,	
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul ol a:focus	{color:#079ee2}
+
+
+ul.menulist::-webkit-scrollbar				{width:8px;}
+ul.menulist::-webkit-scrollbar-track		{background-color:#eee;}
+ul.menulist::-webkit-scrollbar-thumb		{background-color:#222; border-radius: 10px;}
+ul.menulist::-webkit-scrollbar-thumb:hover	{background: #222;}
+ul.menulist::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment	{width:0px; height:0px; background:#222;} 
+
+
+/* 서브 */
+#sub_content				{width:100%; background:url('sub_bg.jpg') no-repeat 50% 0; overflow:hidden;}
+#sub_content .s_cont		{max-width:1400px; padding:0 50px 0 30px; margin:0 auto;}
+#sub_content .s_cont .cont,
+#sub_content .s_main		{padding:50px 0 120px 0;}
+
+#left_menu					{float:left; width:285px; padding:25px 0 20px 20px;}
+#left_menu h2				{position:relative; z-index:5; font:500 28px/30px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#fff; text-align:center; padding-top:25px; -webkit-padding-before:30px; height:90px; text-shadow: 3px 3px 10px rgba(0,0,0,0.2); background:rgba(255,255,255,0.1); border-radius:10px;}
+/* #left_menu h2::before	{position:absolute; z-index:0; left:0; top:0; content:''; width:265px; height:90px; border-radius:10px; overflow:hidden; box-shadow: 5px 5px 3px 0px rgba(0,0,0,0.4)}
+#left_menu h2::after		{position:absolute; z-index:0; left:0; top:0; content:''; width:265px; height:90px; border-radius:10px; overflow:hidden; box-shadow:-2px -2px 8px 5px rgba(255,255,255,0.2)} */
+#sub_content h3				{font:500 32px/35px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#fff; padding:55px 0 10px;}
+#sub_content h4				{font:600 28px/35px "Open Sans", "Noto Sans KR", sans-serif; color:#000; padding-left:20px; background:url('h4.png') no-repeat left top 8px; margin:80px 0 25px 0;}
+#sub_content h4.top			{margin-top:0;}
+#sub_content h5				{font:600 25px/32px "Open Sans", "Noto Sans KR", sans-serif; color:#000; margin:80px 0 20px 0;}
+#sub_content h5.top			{margin-top:0;}
+
+/* 레프트 메뉴 */
+#left_menu .lmn									{margin-top:15px; background:#fff; border-radius:10px; padding:12px 15px; box-shadow: 0px 0px 5px 3px rgba(0,0,0,0.05)}
+#left_menu .lmn > li.on							{margin:5px 0;}
+#left_menu .lmn > li:first-child.on				{margin-top:0;}
+#left_menu .lmn > li > a						{display:block; font:500 17px/32px "Open Sans", "Noto Sans KR", sans-serif; color:#333; transition:all .2s; padding:7px 10px; position:relative;}
+#left_menu .lmn > li.on > a						{padding:10px 15px; background:#079ee2; border-radius:5px; color:#fff; }
+#left_menu .lmn > li > a:hover,
+#left_menu .lmn > li > a:focus					{color:#079ee2;}
+#left_menu .lmn > li.on > a:hover,
+#left_menu .lmn > li.on > a:focus			{color:#fff;}
+#left_menu .lmn > li > a.more::after		{position:absolute; content:''; width:21px; height:21px; background:url('lmn_more.png') no-repeat; top:50%; margin-top:-10px; right:5px; transition:all .2s;}
+#left_menu .lmn > li > a.more:hover::after	{background:url('lmn_more_b.png') no-repeat;}
+#left_menu .lmn > li.on > a.more::after		{background:url('lmn_close.png') no-repeat;}
+
+#left_menu .lmn > li .depth02			{display:none; margin-left:10px; padding:10px 5px; border-bottom:solid 2px #079ee2;}
+#left_menu .lmn > li.on .depth02		{}
+#left_menu .lmn .depth02 li				{padding-left:10px; position:relative;}
+#left_menu .lmn .depth02 li::before		{position:absolute; content:''; width:2px; height:4px; left:0; top:13px; background:#079ee2;}
+#left_menu .lmn .depth02 li a			{font:500 16px/32px "Open Sans", "Noto Sans KR", sans-serif; color:#777; transition:all .2s;}
+#left_menu .lmn .depth02 li a.on		{color:#079ee2; font-weight:500;}
+#left_menu .lmn .depth02 li a:hover,
+#left_menu .lmn .depth02 li a:focus		{color:#079ee2;}
+
+#top_navi								{display:none;}
+
+#sub_content .r_cont				{float:right; width:calc(100% - 350px);}
+#sub_content .r_cont div.sub_top	{height:170px;}
+/* 네비게이션 */
+#sub_content .navi					{overflow:hidden;}
+#sub_content .navi li				{float:left; background:url('nav_arr.png') no-repeat 100% 50%; padding-right:20px; margin-right:10px;}
+#sub_content .navi li a				{display:inline-block; color:#fff; font:400 16px/26px "Open Sans", "Noto Sans KR", sans-serif; opacity:0.8;}
+#sub_content .navi li a:focus		{outline-offset:-2px;}
+#sub_content .navi li:first-child a	{font-size:0; background:url('home.png') no-repeat 50% 0%; width:16px; height:16px; vertical-align:middle;}
+#sub_content .navi li:last-child	{padding-right:0; margin-right:0; background:none;}
+
+/* 3뎁스 탭 */
+
+div.tab_wrap								{overflow: auto; white-space: nowrap; margin-top:40px; width:100%;}
+#sub_content ul.depth03_tab					{}
+#sub_content ul.depth03_tab li				{display:inline-block; margin-right:15px;}
+#sub_content ul.depth03_tab li:last-child	{margin-right:0;}
+#sub_content ul.depth03_tab li a			{display:inline-block; font:600 16px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#666; border:solid 1px #ddd; border-radius:30px; padding:10px 20px; transition:all .2s;}
+#sub_content ul.depth03_tab li a:hover,
+#sub_content ul.depth03_tab li a:focus		{color:#079ee2; border:solid 1px #079ee2;}
+#sub_content ul.depth03_tab li.on a			{color:#fff; background:#079ee2; border:solid 1px #079ee2;}
+
+/* 기본 탭 */
+ul.basic_tab					{width:100%; display:flex; margin-bottom:20px;}
+ul.basic_tab li					{flex:auto; width:20%; border:solid 1px #ddd;}
+ul.basic_tab li:nth-child(n+2)	{margin-left:-1px;}
+ul.basic_tab li a				{display:flex; align-items: center; justify-content: center; text-align:center; width:100%; height:100%; padding:13px 10px; font:600 17px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#666; position:relative;}
+ul.basic_tab li a:hover,	
+ul.basic_tab li a:focus			{color:#079ee2;}
+ul.basic_tab li a:hover::after,	
+ul.basic_tab li a:focus::after	{position:absolute; content:''; width:100%; height:100%; top:-1px; left:-1px; border:solid 1px #079ee2; z-index:1;}
+ul.basic_tab li.on 				{border:solid 1px #079ee2;}
+ul.basic_tab li.on a			{color:#fff; background:#079ee2;}
+
+/* 서브텝 */
+ul.sub_tab				{display:flex; justify-content: center; text-align:center;}
+ul.sub_tab li			{margin:0 10px;}
+ul.sub_tab li a			{display:inline-block; font:700 22px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#777; padding:10px 0;}
+ul.sub_tab li.on a		{color:#079ee2; border-bottom:solid 2px #079ee2;}
+ul.sub_tab li a:hover,
+ul.sub_tab li a:focus	{color:#079ee2;}
+
+/* 푸터 */
+footer									{width:100%; clear:both;}
+footer .f_top							{background:#3d5065;}
+footer .f_top .top									{max-width:1400px; margin:0 auto; padding:0 50px; background:#3d5065; position:relative;}
+footer .f_top .top	p.f_menu						{padding:15px 0;}
+footer .f_top .top	p.f_menu a						{color:#c1c5ca; font:400 15px/24px "Open Sans", "Noto Sans KR", sans-serif; margin-left:30px; position:relative;}
+footer .f_top .top	p.f_menu a:first-child			{color:#fff; margin-left:0;}
+footer .f_top .top	p.f_menu a::before				{position:absolute; content:''; width:1px; height:10px; background:#5d6c7d; left:-15px; top:50%; margin-top:-5px;}
+footer .f_top .top	p.f_menu a:first-child::before	{display:none;}
+footer .f_top .top	p.f_menu a:hover,
+footer .f_top .top	p.f_menu a:focus				{color:#fff;}
+footer .f_site					{position:relative; width:100%; max-width:1400px; margin:0 auto; padding:0 50px;}
+footer .f_site .sel			{position:absolute;  z-index:5; right:50px; top:-55px; border-color:#2e3f51; height:55px;background:#2e3f51;}
+footer .f_site select		{color:#c1c5ca; border-color:#2e3f51; height:55px; width:170px; padding:0 20px; font:400 15px/24px "Open Sans", "Noto Sans KR", sans-serif; background:#2e3f51 url('family_arr.png') no-repeat 95% 50%;}
+footer .f_site select:focus {outline-offset:-2px;}
+footer .f_site button		{cursor:pointer; border:none; margin:0 15px; background:#3d5065; color:#fff; letter-spacing: -1.2px; font:400 14px/24px "Open Sans", "Noto Sans KR", sans-serif; padding:0 10px; border-radius:3px;}
+
+footer .f_bottom					{max-width:1400px; margin:0 auto; background:url('f_logo.png') no-repeat 50px 50px; padding:25px 200px 25px 200px; position:relative;}
+footer .f_bottom p					{font:500 15px/24px "Open Sans", "Noto Sans KR", sans-serif;  color:#666; margin:5px 0;}
+footer .f_bottom p span				{display:inline-block; padding-right:10px; margin-right:10px; position:relative;}
+footer .f_bottom p span:last-child	{margin-right:0; padding-right:0;}
+footer .f_bottom p span::after		{position:absolute; content:''; width:1px; height:10px; background:#ddd; top:50%; margin-top:-5px; right:0; }
+footer .f_bottom p span:last-child::after	{display:none;}
+footer .f_bottom p.copy						{color:#888;}
+footer .f_bottom .f_sns						{position:absolute; top:25px; right:55px; }
+footer .f_bottom .f_sns a					{text-indent: -99999px; display:inline-block; width:30px; height:30px; margin-left:5px;}
+footer .f_bottom .f_sns a + a				{margin-left:5px;}
+footer .f_bottom .f_sns a.face				{background:url('f_face.png') no-repeat 50% 50%;}
+footer .f_bottom .f_sns a.insta				{background:url('f_insta.png') no-repeat 50% 50%;}
+footer .f_bottom .f_sns a.yout				{background:url('f_yout.png') no-repeat 50% 50%;}
+footer .f_bottom .f_sns a.blog				{background:url('f_blog.png') no-repeat 50% 50%;}
+footer .f_bottom .wa						{position:absolute; right:50px; top:70px;}
+footer .f_bottom .wa a						{text-indent: -99999px; display:inline-block; width:85px; height:56px; background:url('wa_mark.png') no-repeat 50% 50%;}
+}
+
+@media only screen and (min-width: 960px) and (max-width: 1500px) {
+header .head ul.h_menu			{padding-left:280px;}
+header .head ul.h_menu > li		{padding:0 20px;}
+}
+
+@media only screen and (min-width: 960px) and (max-width: 1300px) {
+#wrap	{padding-top:95px;}	
+	
+header 									{height:95px;}
+header::before,
+header::after							{top:95px; height:calc(100% - 95px);}
+header .head							{height:95px;}
+header .head h1 a						{width:280px; top:35px;}
+header .head ul.h_menu					{padding-left:260px;}
+header .head ul.h_menu > li				{padding:0 15px;}
+header .head ul.h_menu > li p.depth01 a	{font-size:18px; padding:35px 0;}
+header .head ul.h_menu > li div.openMenu{top:95px;}
+header .head div.hl_menu .ham_full .ham	{top:38px;}
+
+#sub_content .r_cont				{float:right; width:calc(100% - 340px);}
+}
+
+@media only screen and (max-width: 1200px) {
+.all_top						{right:20px; bottom:20px; margin-bottom:0;}
+
+#wrap	{padding-top:70px;}
+header::before,
+header::after							{top:70px; height:calc(100% - 70px);}
+header 									{height:70px;}
+header .head							{height:70px;}
+header .head h1 a						{width:250px; top:20px; left:25px}
+header .head ul.h_menu					{display:none;}
+header .head div.hl_menu .ham_full .ham	{top:28px; right:25px;}
+
+#sub_content					{background:none;}
+#sub_content h3					{text-align:center; padding-top:50px;}
+#sub_content .r_cont div.sub_top{display:none;}
+#sub_content .navi				{display:none;}
+
+#left_menu					{display:none;}
+#sub_content .s_cont		{padding:0}
+#sub_content .r_cont		{width:100%;}
+#sub_content .s_cont .cont,
+#sub_content .s_main	{padding:50px 40px;}
+
+#top_navi							{display:block;}
+#top_navi	h2						{width:100%; height:140px; padding-top:45px; background: url('sub_bg.jpg') no-repeat 50% 0; font:500 28px/30px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#fff; text-align:center;}
+#top_navi	div.navi_wrap			{width:calc(100% - 50px); margin:-25px auto 0; display:flex; align-items: flex-start; box-shadow: 5px 5px 15px rgba(0,0,0,0.05); border-radius:0 5px 5px 0;}
+#top_navi	div.navi_wrap .home		{width:50px; height:50px; border-radius:5px 0 0 5px; overflow:hidden;}
+#top_navi	div.navi_wrap .home a	{width:100%; height:50px; font-size:0; line-height:50px; display:inline-block; background:#079ee2 url('home_1.png') no-repeat 50% 50%/17px; vertical-align:top;}
+
+ul.navigation							{display:flex; width:calc(100% - 50px); padding:12px 0; background:#fff; border-radius:0 5px 5px 0; } 
+ul.navigation > li						{width:50%; border-right:solid 1px #ddd; position:relative; padding:0 20px}
+ul.navigation > li.w100					{width:100% !important;}
+ul.navigation > li:last-child			{border-right:0;}
+ul.navigation > li > p					{display:inline-block; width:100%; padding-right:15px; font:500 17px/21px "Open Sans", "Noto Sans KR", sans-serif; color:#777;  background:url('sel_arr.png')no-repeat 100% 50%/12px;}
+ul.navigation > li > ul					{width:100%; display:none; position:absolute; top:40px; left:0; z-index:9; background:#fff; box-shadow: 0px 0px 15px rgba(0,0,0,0.1);}
+ul.navigation > li > ul ol				{width:100%; border-bottom:1px solid #ddd;}
+ul.navigation > li > ul ol a			{display:block; width:100%; padding:12px 8px; font:500 17px/21px "Open Sans", "Noto Sans KR", sans-serif; color:#777;}
+ul.navigation > li > ul ol a:hover,
+ul.navigation > li > ul ol a:focus		{color:#079ee2; }
+
+#sub_content ul.depth03_tab				{margin:0 40px; margin-top:0;}
+}
+
+@media only screen and (max-width: 1024px) {
+#open_full_menu	h2						{text-align:center; font: 500 26px/30px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#079ee2; padding:25px 0 20px; margin-bottom:0;}
+#open_full_menu button					{width:70px; height:70px; right:0;}
+#open_full_menu	.fullbox								{width:100%;padding:0 0 80px 0;}
+#open_full_menu	.fullbox ul.menulist					{width:100%; height:100%; padding:0 20px 0 25px; overflow-y:scroll; margin-top:20px;}
+#open_full_menu	.fullbox ul.menulist > li				{margin-bottom:30px;}
+#open_full_menu	.fullbox ul.menulist > li .dep01		{width:100%; font:500 19px/30px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#333;}
+#open_full_menu	.fullbox ul.menulist > li .dep01 a				{display:block; width:100%; font:500 19px/30px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#333; position:relative;}
+#open_full_menu	.fullbox ul.menulist > li .dep01 a::after		{position:absolute; right:12px; top:10px; content:''; width:8px; height:20px; transform:rotate(-90deg); background:url('h4_1.png') no-repeat 50% 50%/100%; transition:all .2s;}
+#open_full_menu	.fullbox ul.menulist > li .dep01.on a::after	{transform:rotate(90deg);}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02				{width:100%; margin-top:15px; overflow:hidden; padding:0; display:none;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 > li			{width:100%; margin-top:0; padding-right:0;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p				{}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a				{border:none; width:100%; display:block; font:500 17px/30px "Open Sans", "Noto Sans KR", sans-serif; text-align:left; color:#222; transition:all .2s; position:relative; padding:7px 15px; border-radius:5px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a.more		{background:url('sel_arr_b.png') no-repeat center right 10px/13px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a::before		{position:absolute; content:''; width:3px; height:5px; background:#079ee2; left:5px; top:19px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li.on > p a.more		{background:#079ee2 url('sel_arr_up.png') no-repeat center right 10px/13px !important;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a.more:hover,
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a.more:focus	{background:#079ee2 url('sel_arr_w.png') no-repeat center right 10px/13px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li.on > p a,
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a:hover,
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a:focus		{background:#079ee2; color:#fff;}
+
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul				{display:none; padding-bottom:15px; border-bottom:solid 2px #079ee2;}
+}
+
+/* Tablet */
+@media only screen and (min-width: 640px) and (max-width: 959px) {
+
+.tablet		{display:block !important;}
+.mobile		{display:none}
+.web		{display:none}
+
+/* GNB 본문바로가기 */
+#quick_Index									{height:0; z-index:1000000000;}
+#quick_Index a									{display: block; position: absolute; left: 0; top: -100px; width: 100%; height: 1px; text-align: center}
+#quick_Index a:focus,#quick_Index a:active		{position: absolute; top: 0; z-index: 120; height: 45px; padding: 10px 0; font-size: 1.4em; font-weight: 700; color: #245396; background: #fff;}
+
+#wrap		{width:100%; position:relative; z-index:5; padding-top:0;}
+.all_top	{display:none !important; position:fixed; width:80px; right:15px; bottom:15px;  z-index:999; font-size:0;}
+
+/* 헤더 */
+header					{width:100%; background:#fff; height:70px;}
+header .head			{width:100%; position:relative; padding:0 25px;}
+header .head h1			{vertical-align:middle;}
+header .head h1 a		{display:block; font-size:0; width:250px; height:25px; background:url('logo_1.png')no-repeat 50% 50%/100%; position:absolute; left:25px; top:20px; }
+
+header .head ul.h_menu	{display:none;}
+
+header .head div.hl_menu											{width:25px; vertical-align:middle;}
+header .head div.hl_menu .ham_full									{display:inline-block; vertical-align:middle;}
+header .head div.hl_menu .ham_full .ham								{position:absolute; top:28px; right:25px;}
+header .head div.hl_menu .ham_full .ham button						{display:block; border:none; cursor:pointer; background:transparent;}
+header .head div.hl_menu .ham_full .ham button span					{display:block; width:16px; height:3px; background:#333; margin-bottom:4px; transition:all .2s;}
+header .head div.hl_menu .ham_full .ham button span:nth-child(2)	{width:23px; background:#079ee2;}
+header .head div.hl_menu .ham_full .ham button span:last-child		{width:19px; margin-bottom:0px;}
+header .head div.hl_menu .ham_full .ham button:hover span,
+header .head div.hl_menu .ham_full .ham button:focus span			{background:#079ee2}
+
+.Main						{position:relative;}
+.Main header .head			{border-bottom:solid 1px rgba(255,255,255,0.1)}
+.Main header .head h1 a		{background:url('logo_w_1.png')no-repeat 50% 50%/100%; }
+.Main header				{position:absolute; top:0; left:0; z-index:12; background:transparent; transition:0.2s}
+.Main header.open			{background:#fff;}
+.Main header.on				{background:#fff;}
+.Main header .head div.hl_menu .ham_full .ham button span{background:#fff !important;}
+
+#open_full_menu				{display:none; position:fixed; top:0; left:0; z-index:15; width:100%; background:#fff; text-align:left;}
+#open_full_menu	h2			{text-align:center; font: 500 26px/30px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#079ee2; padding:20px 0;}
+#open_full_menu button		{position:absolute; font-size:0; top:0px; right:0; width:70px; height:70px; padding:25px 30px; display:block; border:none; cursor:pointer; background:#079ee2 url('pop_close_1.png')no-repeat 50% 50%/20px; font-size:0;}
+
+#open_full_menu	.fullbox							{padding:0 0 80px 0;}
+#open_full_menu	.fullbox ul.menulist				{width:100%; height:100%; padding:0 20px 0 25px; overflow-y:scroll; margin-top:20px;}
+#open_full_menu	.fullbox ul.menulist > li			{margin-bottom:30px;}
+#open_full_menu	.fullbox ul.menulist > li .dep01	{width:100%; font:500 19px/30px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#333; position:relative;}
+#open_full_menu	.fullbox ul.menulist > li .dep01 a 	{display:block; width:100%; font:500 19px/30px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#333; position:relative;}
+#open_full_menu	.fullbox ul.menulist > li .dep01 a::after		{position:absolute; right:10px; top:10px; content:''; width:8px; height:20px; transform:rotate(-90deg); background:url('h4_1.png') no-repeat 50% 50%/100%; transition:all .2s;}
+#open_full_menu	.fullbox ul.menulist > li .dep01.on a::after	{transform:rotate(90deg);}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02				{width:100%; margin-top:15px; overflow:hidden; display:none;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 > li			{}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p		{}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a			{display:block; font:500 17px/30px "Open Sans", "Noto Sans KR", sans-serif; color:#222; transition:all .2s; position:relative; padding:7px 15px; border-radius:5px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a::before	{position:absolute; content:''; width:3px; height:5px; background:#079ee2; left:5px; top:19px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li.on > p a,
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a:hover,
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a:focus		{background:#079ee2; color:#fff;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a.more		{background:url('sel_arr_b.png') no-repeat center right 8px/13px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a.more:hover,
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a.more:focus	{background:#079ee2 url('sel_arr_w.png') no-repeat center right 8px/13px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li.on > p a.more		{background:#079ee2 url('sel_arr_up.png') no-repeat center right 8px/13px;}
+
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul				{width:100%; margin-bottom:30px; border-bottom:solid 2px #079ee2; padding-bottom:15px; display:none;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul ol			{margin-top:12px; padding-left:20px; position:relative;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul ol::before	{position:absolute; content:""; width:3px; height:5px; background:#ddd; left:10px; top:10px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul ol a			{font:500 16px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#555; transition:all .2s;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul ol a:hover,	
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul ol a:focus	{color:#079ee2}
+
+ul.menulist::-webkit-scrollbar				{width:8px;}
+ul.menulist::-webkit-scrollbar-track		{background-color:#eee;}
+ul.menulist::-webkit-scrollbar-thumb		{background-color:#222; border-radius: 10px;}
+ul.menulist::-webkit-scrollbar-thumb:hover	{background: #222;}
+ul.menulist::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment	{width:0px; height:0px; background:#222;} 
+
+/* 서브 */
+#sub_content				{width:100%; overflow:hidden;}
+#sub_content .s_cont		{width:100%;}
+#sub_content .s_cont .cont,
+#sub_content .s_main	{padding:50px 25px 80px; margin-bottom:15px;}
+#sub_content .r_cont div.sub_top{display:none;}
+
+#sub_content h2			{font:500 30px/35px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#fff;}
+#sub_content h4			{font:600 25px/34px "Open Sans", "Noto Sans KR", sans-serif; color:#000; padding-left:20px; background:url('h4_1.png') no-repeat left top 8px/10px; margin:70px 0 15px 0;}
+#sub_content h4.top		{margin-top:0;}
+#sub_content h5			{font:600 22px/32px "Open Sans", "Noto Sans KR", sans-serif; color:#000; margin:70px 0 15px 0;}
+#sub_content h5.top		{margin-top:0;}
+
+#top_navi							{display:block;}
+#top_navi	h2						{width:100%; height:140px; padding-top:45px; background: url('sub_bg_ta.jpg') no-repeat 50% 0/cover; text-align:center;}
+#top_navi	div.navi_wrap			{width:calc(100% - 50px); margin:-25px auto 0; display:flex; align-items: flex-start; box-shadow: 5px 5px 15px rgba(0,0,0,0.05); border-radius:0 5px 5px 0;}
+#top_navi	div.navi_wrap .home		{width:50px; height:50px;}
+#top_navi	div.navi_wrap .home a	{width:100%; height:50px; border-radius:5px 0 0 5px; font-size:0; line-height:50px; display:inline-block; background:#079ee2 url('home_1.png') no-repeat 50% 50%/17px; vertical-align:top;}
+
+ul.navigation								{display:flex; width:calc(100% - 50px); padding:12px 0; background:#fff; border-radius:0 5px 5px 0; } 
+ul.navigation > li							{width:50%; border-right:solid 1px #ddd; position:relative; padding:0 20px}
+ul.navigation > li.w100						{width:100% !important;}
+ul.navigation > li:last-child				{border-right:0;}
+ul.navigation > li > p						{display:inline-block; width:100%; padding-right:15px; font:500 17px/21px "Open Sans", "Noto Sans KR", sans-serif; color:#777;  background:url('sel_arr.png')no-repeat 100% 50%/12px;}
+ul.navigation > li > ul						{width:100%; display:none; position:absolute; top:40px; left:0; z-index:9; background:#fff; box-shadow: 0px 0px 15px rgba(0,0,0,0.1);}
+ul.navigation > li > ul ol					{width:100%; border-bottom:1px solid #ddd;}
+ul.navigation > li > ul ol a				{display:block; width:100%; padding:12px 8px; font:500 17px/21px "Open Sans", "Noto Sans KR", sans-serif; color:#777;}
+ul.navigation > li > ul ol a:hover,
+ul.navigation > li > ul ol a:focus		{color:#079ee2;}
+
+/* 네비게이션 */
+#sub_content .navi					{display:none}
+#left_menu	{display:none;}
+
+/* 3뎁스 탭 */
+div.tab_wrap									{overflow: auto; white-space: nowrap; margin-top:30px; width:100%;}
+#sub_content ul.depth03_tab						{margin:0 25px;}
+#sub_content ul.depth03_tab li					{display:inline-block; margin-right:10px;}
+#sub_content ul.depth03_tab li:last-child		{margin-right:25px;}
+#sub_content ul.depth03_tab li a				{display:inline-block; font:600 16px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#666; border:solid 1px #ddd; border-radius:30px; padding:10px 20px; transition:all .2s;}
+#sub_content ul.depth03_tab li a:hover,
+#sub_content ul.depth03_tab li a:focus			{color:#079ee2; border:solid 1px #079ee2;}
+#sub_content ul.depth03_tab li.on a				{color:#fff; background:#079ee2; border:solid 1px #079ee2;}
+
+/* 기본 탭 */
+ul.basic_tab						{width:100%;display:flex; margin-bottom:20px;}
+ul.basic_tab li						{width:25%; border:solid 1px #ddd;}
+ul.basic_tab li:nth-child(n+2)		{margin-left:-1px;}
+ul.basic_tab li a					{display:flex; align-items: center; justify-content: center; text-align:center; width:100%; height:100%; padding:10px; font:600 16px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#666;  position:relative;}
+ul.basic_tab li a:hover,	
+ul.basic_tab li a:focus				{color:#079ee2;}
+ul.basic_tab li a:hover::after,	
+ul.basic_tab li a:focus::after		{position:absolute; content:''; width:100%; height:100%; top:-1px; left:-1px; border:solid 1px #079ee2; z-index:1;}
+
+ul.basic_tab li.on 					{border:solid 1px #079ee2}
+ul.basic_tab li.on a				{color:#fff; background:#079ee2;}
+
+/* 서브텝 */
+ul.sub_tab				{display:flex; justify-content: center; text-align:center; margin-top:40px;}
+ul.sub_tab li			{margin:0 10px;}
+ul.sub_tab li a			{display:inline-block; font:700 20px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#777; padding:10px 0;}
+ul.sub_tab li.on a		{color:#079ee2; border-bottom:solid 2px #079ee2;}
+ul.sub_tab li a:hover,
+ul.sub_tab li a:focus	{color:#079ee2;}
+
+/* 푸터 */
+footer								{width:100%; clear:both;}
+footer .f_top						{background:#3d5065;}
+footer .f_top .top					{padding:0 25px; background:#3d5065; position:relative;}
+footer .f_top .top	p.f_menu		{padding:15px 0;}
+footer .f_top .top	p.f_menu a				{color:#c1c5ca; font:400 15px/24px "Open Sans", "Noto Sans KR", sans-serif; margin-left:30px; position:relative;}
+footer .f_top .top	p.f_menu a:first-child	{color:#fff; margin-left:0;}
+footer .f_top .top	p.f_menu a::before					{position:absolute; content:''; width:1px; height:10px; background:#5d6c7d; left:-15px; top:50%; margin-top:-5px;}
+footer .f_top .top	p.f_menu a:first-child::before		{display:none;}
+footer .f_top .top	p.f_menu a:hover,
+footer .f_top .top	p.f_menu a:focus	{color:#fff;}
+footer .f_site .sel			{position:absolute;  z-index:5; right:50%; margin-right:-125px; bottom:50px; border-color:#2e3f51; height:55px; border:solid 1px #2e3f51; overflow:hidden;}
+footer .f_site select		{color:#c1c5ca; border:none; height:55px; width:170px; padding:0 20px; font:400 15px/24px "Open Sans", "Noto Sans KR", sans-serif; background:#fff url('family_arr_1.png') no-repeat 95% 50%/10px;}
+footer .f_site button		{cursor:pointer; border:none; vertical-align:top; margin:15px 15px 0; background:#3d5065; color:#fff; letter-spacing: -1.2px; font:400 14px/24px "Open Sans", "Noto Sans KR", sans-serif; padding:0 10px; border-radius:3px;}
+
+footer .f_bottom					{padding:25px 180px 150px 25px; position:relative;}
+footer .f_bottom p					{font:500 15px/24px "Open Sans", "Noto Sans KR", sans-serif;  color:#666; margin:5px 0;}
+footer .f_bottom p span				{display:inline-block; padding-right:10px; margin-right:10px; position:relative;}
+footer .f_bottom p span:last-child		{margin-right:0; padding-right:0;}
+footer .f_bottom p span::after			{position:absolute; content:''; width:1px; height:10px; background:#ddd; top:50%; margin-top:-5px; right:0; }
+footer .f_bottom p span:last-child::after	{display:none;}
+footer .f_bottom p.copy			{color:#888;}
+footer .f_bottom .f_sns			{position:absolute; top:25px; right:25px; }
+footer .f_bottom .f_sns a		{text-indent: -99999px; display:inline-block; width:30px; height:30px;}
+footer .f_bottom .f_sns a + a				{margin-left:5px;}
+footer .f_bottom .f_sns a.face	{background:url('f_face_1.png') no-repeat 50% 50%/100%;}
+footer .f_bottom .f_sns a.insta	{background:url('f_insta_1.png') no-repeat 50% 50%/100%;}
+footer .f_bottom .f_sns a.yout	{background:url('f_yout_1.png') no-repeat 50% 50%/100%;}
+footer .f_bottom .f_sns a.blog	{background:url('f_blog_1.png') no-repeat 50% 50%/100%;}
+footer .f_bottom .wa			{position:absolute; right:50px; top:70px;}
+footer .f_bottom .wa a			{text-indent: -99999px; display:inline-block; width:85px; height:56px; background:url('wa_mark_1.png') no-repeat 50% 50%/100%;}
+
+}
+
+/* Mobile */
+@media only screen and (max-width: 639px) {	
+
+.mobile		{display:block !important;}
+.tablet		{display:none}
+.web		{display:none}
+
+/* GNB 본문바로가기 */
+#quick_Index									{height:0; z-index:1000000000;}
+#quick_Index a									{display: block; position: absolute; left: 0; top: -100px; width: 100%; height: 1px; text-align: center}
+#quick_Index a:focus,#quick_Index a:active		{position: absolute; top: 0; z-index: 120; height: 45px; padding: 10px 0; font-size: 1.4em; font-weight: 700; color: #245396; background: #fff;}
+
+#wrap		{width:100%; position:relative; z-index:5; padding-top:0;}
+.all_top	{display:none !important; position:fixed; width:75px; right:10px; bottom:10px;  z-index:999; font-size:0;}
+
+/* 헤더 */
+header					{width:100%; background:#fff; height:60px;}
+header .head			{width:100%; position:relative; padding:0 15px;}
+header .head h1			{vertical-align:middle;}
+header .head h1 a		{display:block; font-size:0; width:230px; height:25px; background:url('logo_1.png')no-repeat 50% 50%/100%; position:absolute; left:15px; top:17px; }
+
+header .head ul.h_menu			{display:none;}
+
+header .head div.hl_menu										{width:25px; vertical-align:middle;}
+header .head div.hl_menu .ham_full								{display:inline-block; vertical-align:middle;}
+header .head div.hl_menu .ham_full .ham							{position:absolute; top:20px; right:15px;}
+header .head div.hl_menu .ham_full .ham button					{display:block; border:none; cursor:pointer; background:transparent;}
+header .head div.hl_menu .ham_full .ham button span				{display:block; width:16px; height:3px; background:#333; margin-bottom:4px; transition:all .2s;}
+header .head div.hl_menu .ham_full .ham button span:nth-child(2)	{width:23px; background:#079ee2;}
+header .head div.hl_menu .ham_full .ham button span:last-child		{width:19px; margin-bottom:0px;}
+header .head div.hl_menu .ham_full .ham button:hover span,
+header .head div.hl_menu .ham_full .ham button:focus span			{background:#079ee2}
+
+.Main							{position:relative;}
+.Main header .head				{border-bottom:solid 1px rgba(255,255,255,0.1)}
+.Main header .head h1 a			{background:url('logo_w_1.png')no-repeat 50% 50%/100%; }
+.Main header					{position:absolute; top:0; left:0; z-index:12; background:transparent; transition:0.2s}
+.Main header.open				{background:#fff;}
+.Main header.on					{background:#fff;}
+.Main header .head div.hl_menu .ham_full .ham button span{background:#fff !important;}
+
+
+#open_full_menu				{display:none; position:fixed; top:0; left:0; z-index:15; width:100%; background:#fff; text-align:left;}
+#open_full_menu	h2			{text-align:center; font: 500 20px/30px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#079ee2; padding:15px 30px 15px 0;}
+#open_full_menu button		{position:absolute; font-size:0; top:0px; right:0; width:60px; height:60px; padding:25px 30px; display:block; border:none; cursor:pointer; background:#079ee2 url('pop_close_1.png')no-repeat 50% 50%/20px; font-size:0;}
+
+#open_full_menu	.fullbox								{padding:0 0 80px 0;}
+#open_full_menu	.fullbox ul.menulist					{width:100%; height:100%; padding:0 10px 0 15px; overflow-y:scroll; margin-top:30px;}
+#open_full_menu	.fullbox ul.menulist > li				{margin-bottom:20px;}
+#open_full_menu	.fullbox ul.menulist > li .dep01		{width:100%; font:500 17px/30px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#333; position:relative;}
+#open_full_menu	.fullbox ul.menulist > li .dep01 a		{display:block; width:100%; font:500 17px/30px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#333; position:relative;}
+#open_full_menu	.fullbox ul.menulist > li .dep01 a::after		{position:absolute; right:10px; top:10px; content:''; width:8px; height:20px; transform:rotate(-90deg); background:url('h4_1.png') no-repeat 50% 50%/100%; transition:all .2s;}
+#open_full_menu	.fullbox ul.menulist > li .dep01.on a::after	{transform:rotate(90deg);}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02				{width:100%; margin-top:15px; overflow:hidden; display:none;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 > li			{}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p		{}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a			{display:block; font:500 16px/30px "Open Sans", "Noto Sans KR", sans-serif; color:#222; transition:all .2s; position:relative; padding:7px 15px; border-radius:5px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a::before	{position:absolute; content:''; width:3px; height:5px; background:#079ee2; left:5px; top:19px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li.on > p a,
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a:hover,
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a:focus	{background:#079ee2; color:#fff;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a.more	{background:url('sel_arr_b.png') no-repeat center right 8px/12px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a.more:hover,
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > p a.more:focus	{background:#079ee2 url('sel_arr_w.png') no-repeat center right 8px/12px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li.on > p a.more		{background:#079ee2 url('sel_arr_up.png') no-repeat center right 8px/12px;}
+
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul				{width:100%; margin-bottom:25px; border-bottom:solid 2px #079ee2; padding-bottom:15px; display:none;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul ol			{margin-top:10px; padding-left:20px; position:relative;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul ol::before	{position:absolute; content:""; width:3px; height:5px; background:#ddd; left:10px; top:10px;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul ol a			{font:500 15px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#555; transition:all .2s;}
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul ol a:hover,	
+#open_full_menu	.fullbox ul.menulist > li ul.dep02 li > ul ol a:focus	{color:#079ee2}
+
+ul.menulist::-webkit-scrollbar				{width:8px;}
+ul.menulist::-webkit-scrollbar-track		{background-color:#eee;}
+ul.menulist::-webkit-scrollbar-thumb		{background-color:#222; border-radius: 10px;}
+ul.menulist::-webkit-scrollbar-thumb:hover	{background: #222;}
+ul.menulist::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment	{width:0px; height:0px; background:#222;} 
+
+/* 서브 */
+#sub_content					{width:100%; overflow:hidden;}
+#sub_content .s_cont			{width:100%;}
+#sub_content .s_cont .cont,
+#sub_content .s_main		{padding:40px 15px 60px; margin-bottom:15px;}
+#sub_content .r_cont div.sub_top{display:none;}
+
+#sub_content h2			{font:500 26px/35px "MapoDPPA", "Open Sans", "Noto Sans KR", sans-serif; color:#fff; width:100%;}
+#sub_content h4			{font:600 20px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#000; padding-left:15px; background:url('h4_1.png') no-repeat left top 5px/7px; margin:50px 0 15px 0;}
+#sub_content h4.top		{margin-top:0;}
+#sub_content h5			{font:600 18px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#000; margin:50px 0 10px 0;}
+#sub_content h5.top		{margin-top:0;}
+
+#top_navi							{display:block;}
+#top_navi	h2						{width:100%; height:120px; padding-top:35px; background: url('sub_bg_mo.jpg') no-repeat 50% 0/cover; text-align:center;}
+#top_navi	div.navi_wrap			{width:calc(100% - 30px); margin:-25px auto 0; display:flex; align-items: flex-start; box-shadow: 5px 5px 15px rgba(0,0,0,0.05); border-radius:0 5px 5px 0;}
+#top_navi	div.navi_wrap .home		{width:45px; height:45px; border-radius:5px 0 0 5px; overflow:hidden;}
+#top_navi	div.navi_wrap .home a	{width:100%; height:45px; font-size:0; line-height:45px; display:inline-block; background:#079ee2 url('home_1.png') no-repeat 50% 49%/17px; vertical-align:top;}
+
+ul.navigation								{display:flex; width:calc(100% - 45px); padding:10px 0; background:#fff; border-radius:0 5px 5px 0;} 
+ul.navigation > li							{width:50%; border-right:solid 1px #ddd; position:relative; padding:0 15px}
+ul.navigation > li.w100						{width:100% !important;}
+ul.navigation > li:last-child				{border-right:0;}
+ul.navigation > li > p						{vertical-align:top; display:inline-block; width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding-right:15px; font:500 15px/25px "Open Sans", "Noto Sans KR", sans-serif; color:#777;  background:url('sel_arr.png')no-repeat 100% 50%/12px;}
+ul.navigation > li > ul						{width:100%; display:none; position:absolute; top:35px; left:0; z-index:9; background:#fff; box-shadow: 0px 0px 15px rgba(0,0,0,0.1);}
+ul.navigation > li > ul ol					{width:100%; border-bottom:1px solid #ddd;}
+ul.navigation > li > ul ol a				{display:block; width:100%; padding:12px 8px; font:500 15px/20px "Open Sans", "Noto Sans KR", sans-serif; color:#777;}
+ul.navigation > li > ul ol a:hover,
+ul.navigation > li > ul ol a:focus			{color:#079ee2;}
+
+/* 네비게이션 */
+#sub_content .navi					{display:none}
+
+#left_menu	{display:none;}
+
+/* 3뎁스 탭 */
+div.tab_wrap								{overflow: auto; white-space: nowrap; margin-top:25px; width:100%;}
+#sub_content ul.depth03_tab					{margin:0 15px;}
+#sub_content ul.depth03_tab li				{display:inline-block; margin-right:5px;}
+#sub_content ul.depth03_tab li:last-child	{margin-right:15px;}
+#sub_content ul.depth03_tab li a			{display:inline-block; font:500 14px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#666; border:solid 1px #ddd; border-radius:30px; padding:7px 15px; transition:all .2s;}
+#sub_content ul.depth03_tab li a:hover,
+#sub_content ul.depth03_tab li a:focus		{color:#079ee2; border:solid 1px #079ee2;}
+#sub_content ul.depth03_tab li.on a			{color:#fff; background:#079ee2; border:solid 1px #079ee2; font-weight:600;}
+
+/* 기본 탭 */
+ul.basic_tab						{display:flex; flex-wrap:wrap; margin-bottom:15px;}
+ul.basic_tab li						{width:50%; display:flex; align-items: center; align-content: center; border:solid 1px #ddd;}
+ul.basic_tab li:nth-child(2n)		{margin-left:-1px;}
+ul.basic_tab li:nth-child(n + 3)	{margin-top:-1px;}
+ul.basic_tab li a					{display:flex; align-items: center; justify-content: center; text-align:center; width:100%; height:100%; padding:10px; font:600 15px/20px "Open Sans", "Noto Sans KR", sans-serif; color:#666;  position:relative;}
+ul.basic_tab li a:hover,	
+ul.basic_tab li a:focus				{color:#079ee2;}
+ul.basic_tab li a:hover::after,	
+ul.basic_tab li a:focus::after		{position:absolute; content:''; width:100%; height:100%; top:-1px; left:-1px; border:solid 1px #079ee2; z-index:1;}
+
+ul.basic_tab li.on					{border:solid 1px #079ee2;}
+ul.basic_tab li.on a				{color:#fff; background:#079ee2;}
+
+/* 서브텝 */
+ul.sub_tab				{margin:0 15px; text-align:center;}
+ul.sub_tab li			{display:inline-block; margin:0 10px;}
+ul.sub_tab li:last-child{margin-right:20px;}
+ul.sub_tab li a			{display:inline-block; font:700 19px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#777; padding:5px 0;}
+ul.sub_tab li.on a		{color:#079ee2; border-bottom:solid 2px #079ee2;}
+ul.sub_tab li a:hover,
+ul.sub_tab li a:focus	{color:#079ee2;}
+
+/* 푸터 */
+footer									{width:100%; clear:both;}
+footer .f_top							{background:#3d5065; text-align:center;} 
+footer .f_top .top						{padding:0 25px; background:#3d5065; position:relative;}
+footer .f_top .top	p.f_menu					{padding:15px 0;}
+footer .f_top .top	p.f_menu a					{display:inline-block; color:#c1c5ca; font:400 14px/21px "Open Sans", "Noto Sans KR", sans-serif; margin-left:30px; position:relative;}
+footer .f_top .top	p.f_menu a:first-child		{color:#fff; margin-left:0;}
+footer .f_top .top	p.f_menu a:nth-of-type(3)	{margin-left:0;}
+footer .f_top .top	p.f_menu a::after			{position:absolute; content:''; width:1px; height:10px; background:#5d6c7d; right:-15px; top:50%; margin-top:-5px;}
+footer .f_top .top	p.f_menu a:nth-of-type(2n)::after{display:none;}
+
+footer .f_top .top	p.f_menu a:hover,
+footer .f_top .top	p.f_menu a:focus		{color:#fff;}
+footer .f_site .sel			{position:absolute;  z-index:5; right:50%; margin-right:-116px; bottom:50px; border-color:#2e3f51; height:50px; border:solid 1px #2e3f51; overflow:hidden;}
+footer .f_site select		{color:#c1c5ca; border:none; height:50px; width:170px; padding:0 15px; font:400 14px/21px "Open Sans", "Noto Sans KR", sans-serif; background:#fff url('family_arr_1.png') no-repeat 95% 50%/8px;}
+footer .f_site button		{cursor:pointer; border:none; vertical-align:top; margin:12px 15px 0 0 ; background:#3d5065; color:#fff; letter-spacing: -1.2px; font:400 14px/24px "Open Sans", "Noto Sans KR", sans-serif; padding:0 10px 0 8px; border-radius:3px;}
+
+footer .f_bottom					{padding:15px 15px 200px 15px; position:relative; word-break:keep-all;}
+footer .f_bottom p					{font:500 14px/23px "Open Sans", "Noto Sans KR", sans-serif;  color:#666; margin:5px 0;}
+footer .f_bottom p span				{display:inline-block; padding-right:10px; margin-right:10px; position:relative;}
+footer .f_bottom p span:last-child	{margin-right:0; padding-right:0;}
+footer .f_bottom p span::after		{position:absolute; content:''; width:1px; height:10px; background:#ddd; top:50%; margin-top:-5px; right:0; }
+footer .f_bottom p span:last-child::after	{display:none;}
+footer .f_bottom p.copy			{color:#888;}
+footer .f_bottom .f_sns			{position:absolute; right:50%; margin-right:-30px; bottom:120px; }
+footer .f_bottom .f_sns a		{text-indent: -99999px; display:inline-block; width:35px; height:35px;}
+footer .f_bottom .f_sns a + a	{margin-left:5px;}
+footer .f_bottom .f_sns a.face	{background:url('f_face_1.png') no-repeat 50% 50%/100%;}
+footer .f_bottom .f_sns a.insta	{background:url('f_insta_1.png') no-repeat 50% 50%/100%;}
+footer .f_bottom .f_sns a.yout	{background:url('f_yout_1.png') no-repeat 50% 50%/100%;}
+footer .f_bottom .f_sns a.blog	{background:url('f_blog_1.png') no-repeat 50% 50%/100%;}
+footer .f_bottom .wa			{position:absolute; left:50%; margin-left:40px; bottom:110px;}
+footer .f_bottom .wa a			{text-indent: -99999px; display:inline-block; width:85px; height:56px; background:url('wa_mark_1.png') no-repeat 50% 50%/100%;}
+}

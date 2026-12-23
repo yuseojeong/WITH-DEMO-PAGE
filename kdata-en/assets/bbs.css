@@ -1,0 +1,241 @@
+@charset "utf-8";
+/* 스카이블루 : #079ee2 , 블루 : #004a9a , 그린 : #6aa507  */
+
+/* PC */
+@media only screen and (min-width: 960px) {
+
+/* 검색창 */
+div.list_search							{overflow:hidden; width:100%; text-align:center; margin-bottom:40px; padding:25px 50px; background:#f8f8fa; border-radius:10px;}
+div.list_search .in_search				{display:flex; justify-content: center;}
+div.list_search .searchCondition		{vertical-align:top; display: inline-block; position: relative; width:140px; height:45px; padding-left:15px; margin-right:10px; box-sizing: border-box; background:url('sel_arr_1.png')no-repeat 90% 50%; border:none; border-bottom: 2px solid #333; font:500 16px/32px "Open Sans", "Noto Sans KR", sans-serif; color: #333;}
+div.list_search .searchCondition.cate	{width:200px;}
+div.list_search input.info_in			{vertical-align:top;display:inline-block; width:calc(100% - 410px); height:45px; padding:0 15px; margin-right:10px; border:none; border-bottom: 2px solid #555; font:400 16px/32px "Open Sans", "Noto Sans KR", sans-serif; color: #333; background-color:transparent;}
+div.list_search input::placeholder		{color:#747474}
+div.list_search a.b_btn					{display:inline-block; width:100px; text-align:center; padding:10px 10px 10px 25px; background:#555 url('search.png') no-repeat 25% 50%; color:#fff; font:500 16px/24px "Open Sans", "Noto Sans KR", sans-serif; border-radius:5px; transition:all .2s;}
+div.list_search a.b_btn:hover,
+div.list_search a.b_btn:focus			{background:#079ee2 url('search.png') no-repeat 25% 50%;}
+
+
+/* 셀렉트 텝 */
+.list_tab.right			{float:right; margin-bottom:10px;}
+.list_tab select		{cursor:pointer; width:80px; height:35px; padding:5px 25px 5px 10px; font:500 15px/21px "Barlow", "Noto Sans KR", sans-serif; background:url('sel_arr.png')no-repeat right 10px center/13px; border:solid 1px #ddd; }
+.list_tab select.month	{margin-left:5px;width:60px;}
+.list_tab a				{font:500 16px/26px "Open Sans", "Noto Sans KR", sans-serif; color:#fff; background:#666; padding:6px 10px; border-radius:5px; transition:all .2s; margin-left:5px;}
+.list_tab a:hover,
+.list_tab a:focus		{background:#079ee2; border-color:#079ee2; color:#fff;}
+
+/* pdf 다운로드 리스트 */
+.book_wrap					{position:relative;}
+.book_wrap .list_tab		{position:absolute; right:0; top:0;}
+.booklist						{position:relative; display:table; table-layout: fixed; width:100%;}
+.booklist .thum				{display:table-cell; width:150px;}
+.booklist .thum .img		{overflow:hidden; border:solid 1px #ddd; border-radius:10px; margin-bottom:10px;}
+
+.booklist div.pdf_wrap			{display:table-cell; width:auto; padding-left:30px; vertical-align:top;}
+.booklist ul.pdf_list				{border-top:solid 2px #333;}
+.booklist ul.pdf_list li				{width:100%; border-bottom:solid 1px #ddd; padding:15px 60px 15px 25px; font:500 17px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#555; position:relative;}
+.booklist ul.pdf_list li::before	{position:absolute; content:''; width:3px; height:5px; background:#079ee2; left:10px; top:25px;}
+.booklist ul.pdf_list li p			{max-width: 97%; font:500 17px/24px "Open Sans", "Noto Sans KR", sans-serif; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.booklist ul.pdf_list li a			{display:inline-block; position:absolute; right:10px; top:50%; margin-top:-17px; font-size:0; border:solid 1px #079ee2; background:url('down_icon_b_1.png') no-repeat 50% 49%/15px; width:35px; height:35px; border-radius:5px; transition:all .2s;}
+.booklist ul.pdf_list li a:hover,
+.booklist ul.pdf_list li a:focus	{background:#079ee2 url('down_icon_1.png') no-repeat 50% 49%/15px; }
+
+/* 월간 발간물 리스트 */
+ul.publicationList								{margin-top:80px; border-top:solid 2px #333;}
+ul.publicationList > li							{display:table; table-layout: fixed; width:100%; border-bottom:solid 1px #ddd; padding:20px 0 15px;}
+ul.publicationList > li:last-child			{border-bottom:0;}
+ul.publicationList > li p.year				{display:table-cell; width:110px; padding-left:5px; vertical-align:top; font:600 30px/40px "Open Sans", "Noto Sans KR", sans-serif; color:#777;}
+ul.publicationList > li p.year span		{color:#079ee2}
+ul.publicationList > li > div.thum_wrap						{display:table-cell; width:auto; vertical-align:top;}
+ul.publicationList > li > div.thum_wrap ul.thum			{display:flex; flex-wrap:wrap;}
+ul.publicationList > li > div.thum_wrap ul.thum > li		{width:13%; margin:0 1% 1% 0}
+ul.publicationList > li > div.thum_wrap ul.thum > li a		{overflow:hidden; display:block; border:solid 1px #ddd; border-radius:10px; overflow:hidden; }
+
+/* 알림당 > 채용안내 */
+.recruit_img	{margin-bottom:80px; text-align:center}
+
+/* 겔러리 리스트 시작 */
+ul.gal_list							{width:100%; display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:20px; word-break:keep-all;}
+ul.gal_list li						{border:solid 1px #ddd; position:relative; border-radius:10px; overflow:hidden;}
+ul.gal_list li a					{display:inline-block; width:100%;}
+ul.gal_list li div.thum				{width:100%; height:auto; position:relative; overflow:hidden;}
+ul.gal_list li div.thum	img			{width:100%; background-size:cover !important; transition:.2s;}
+ul.gal_list li:hover div.thum img		{transform:scale(1.1)}
+ul.gal_list.movie li div.thum::after	{position:absolute; content:''; width:50px; height:50px; border:solid 2px #fff; border-radius:50%; top:50%; left:50%; transform:translateX(-50%) translateY(-50%); background:rgba(0, 0, 0, 0.2) url('video_btn.png') no-repeat 55% 50%/15px; transition:.2s;}
+ul.gal_list.movie li:hover div.thum::after	{width:55px; height:55px; background-size:17px;}
+ul.gal_list li div.info							{padding:18px 23px; width:100%; position:relative; }
+ul.gal_list li div.info .gal_new				{position:absolute; z-index:2; right:15px; top:-15px; font:600 italic 15px/25px "Open Sans", "Noto Sans KR", sans-serif; color:#fff; text-align:center; padding:0 3px 0 0; background:#079ee2; width:50px;}
+ul.gal_list li div.info p.gal_list				{width:100%; font: 600 19px/30px "Open Sans", "Noto Sans KR", sans-serif; color:#333;}
+ul.gal_list li div.info p.gal_list a			{font: 600 19px/30px "Open Sans", "Noto Sans KR", sans-serif; color:#333;max-height:60px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; transition:all.2s;}
+ul.gal_list li div.info p.gal_list a:hover,
+ul.gal_list li div.info p.gal_list a:focus		{color:#079ee2}
+ul.gal_list li div.info p.gal_date				{font:400 16px/35px "Open Sans", "Noto Sans KR", sans-serif; color:#888;}
+ul.gal_list li div.info p.gal_date span			{font:400 16px/35px "Open Sans", "Noto Sans KR", sans-serif; color:#888; padding-left:20px; position:relative;}
+ul.gal_list li div.info p.gal_date span::before	{position:absolute; content:""; width:1px; height:10px; background:#ddd; left:10px; top:50%; margin-top:-5px;}
+
+ul.gal_list li a:hover div.info p.gal_list,
+ul.gal_list li a:focus div.info p.gal_list		{color:#079ee2}
+ul.gal_list li.nodata	{width:100%; text-align:center; border:none; min-height:100px; padding-top:40px; font:400 16px/35px "Open Sans", "Noto Sans KR", sans-serif; color:#777;}
+
+/* 겔러리링크 리스트 시작 */
+ul.gallink_list							{width:100%; display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:20px;}
+ul.gallink_list li						{border:solid 1px #ddd; position:relative; border-radius:10px; overflow:hidden;}
+ul.gallink_list li:nth-child(n+4)		{margin-top:50px; }
+ul.gallink_list li:not(:nth-child(3n))	{margin-right: 40px;}
+ul.gallink_list li div.thum				{width:100%; height:auto; position:relative; overflow:hidden;}
+ul.gallink_list li div.thum img			{width:100%; background-size:cover;}
+ul.gallink_list li div.info						{padding:18px 23px; width:100%; position:relative; }
+ul.gallink_list li div.info .gal_cate			{font:600 15px/25px "Open Sans", "Noto Sans KR", sans-serif; color:#079ee2; margin-bottom:10px;}
+ul.gallink_list li div.info p.gal_tit			{width:100%; font: 600 19px/30px "Open Sans", "Noto Sans KR", sans-serif; color:#333; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; transition:all.2s;}
+ul.gallink_list li div.info p.gal_txt			{margin-top:5px;font:400 16px/24px "Open Sans", "Noto Sans KR", sans-serif; color:#888; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+ul.gallink_list li div.info p.gal_btn			{margin-top:15px; text-align:center; }
+ul.gallink_list li div.info p.gal_btn a			{display:block; min-height:50px; border:solid 1px #079ee2; border-radius:5px; padding:10px 20px; background:#fff; color:#079ee2; font:500 16px/26px "Open Sans", "Noto Sans KR", sans-serif; transition:all .2s; margin-right:5px;}
+ul.gallink_list li div.info p.gal_btn a:hover,
+ul.gallink_list li div.info p.gal_btn a:focus	{background:#079ee2; color:#fff;}
+ul.gallink_list li.nodata						{width:100%; text-align:center; border:none; min-height:100px; padding-top:40px; font:400 16px/35px "Open Sans", "Noto Sans KR", sans-serif; color:#777;}
+
+
+/* 공통 리스트 */
+.list_total	{font: 500 17px/24px "Open Sans", "Noto Sans KR", sans-serif; margin-bottom:10px;}
+.list_total span{color:#079ee2; font: 700 18px/24px "Open Sans", "Noto Sans KR", sans-serif}
+
+ul.bbs_list							{border-top:solid 2px #333; overflow:hidden; width:100%}
+ul.bbs_list li.nodata			{min-height:100px;}
+ul.bbs_list li						{border-bottom:solid 1px #ddd; width:100%; display:table; table-layout:fixed;}
+ul.bbs_list li.cate				{background:#f8f8fa; }
+ul.bbs_list li.cate p.tit		{text-align:center; font-weight:600;}
+ul.bbs_list li.cate p			{font:600 17px/22px "Open Sans", "Noto Sans KR", sans-serif; color:#222;}
+ul.bbs_list li p					{display:table-cell; font:500 16px/22px "Open Sans", "Noto Sans KR", sans-serif; color:#666; vertical-align: middle; padding:15px 5px; text-align:center; position:relative;}
+ul.bbs_list li p.tit				{text-align:left; font:500 17px/22px "Open Sans", "Noto Sans KR", sans-serif; color:#222; padding-left:10px;}
+ul.bbs_list li p.tit a				{display:inline-block; vertical-align:top; max-width: calc(100% - 25px); font:500 17px/22px "Open Sans", "Noto Sans KR", sans-serif; color:#222; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; transition:all .2s}
+ul.bbs_list li p.tit a:hover,
+ul.bbs_list li p.tit a:focus	{color:#079ee2; text-decoration:underline;}
+
+ul.bbs_list li p.num			{width:80px;}
+ul.bbs_list li p.num.new		{color:#079ee2; font-style:italic; font-weight:bold; font-size:15px}
+ul.bbs_list li p.view			{width:80px;}
+ul.bbs_list li p.date,
+ul.bbs_list li p.cate			{width:105px;}
+ul.bbs_list li p.from			{width:140px;}
+ul.bbs_list li p.prize			{width:35%;}
+ul.bbs_list li p.ing				{width:80px;}
+ul.bbs_list li p.file				{width:80px;}
+ul.bbs_list li p.file span		{vertical-align:top; font-size:0; display:inline-block; width:20px; height:20px; background:url('file.png') no-repeat 50% 50%;}
+
+ul.bbs_list li p.answ			{width:70px;}
+ul.bbs_list li p.lock			{width:70px;}
+ul.bbs_list li .count			{display:inline-block; text-align:center; width:18px; height:18px; background:#079ee2; border-radius:10px; color:#fff; font:400 13px/18px "Open Sans","Noto Sans KR", sans-serif;}
+ul.bbs_list li p.answ img		{width:22px;}
+ul.bbs_list li p.lock img		{width:22px;}
+
+ul.bbs_list li a.down			{display:inline-block; font-size:0; line-height:35px; border:solid 1px #079ee2; background:url('down_icon_b.png') no-repeat 50% 49%; width:35px; height:35px; border-radius:5px; transition:all .2s;}
+ul.bbs_list li a.down:hover,
+ul.bbs_list li a.down:focus	{background:#079ee2 url('down_icon.png') no-repeat 50% 49%; }
+
+ul.bbs_list.all_p_view li p.tit	{text-align:center;}
+
+ul.bbs_list li.pin		{background:rgba(7, 158, 226, 0.05)}
+ul.bbs_list li.pin	.num{color:#079ee2; font-weight:600;}
+
+/* 데이터 온에어(강좌) */
+ul.bbs_list li p.cate					{width:165px;}
+ul.bbs_list.edu li:not(.cate) p.cate	{color:#079ee2;}	
+
+.bbs_view.edu .top						{padding: 25px;}
+.bbs_view.edu .top .t_box p.tit			{font-size:28px; line-height:35px;}
+.bbs_view.edu .top .t_box p:not(.tit)	{color:#079ee2}
+.bbs_view.edu .top .t_box p::after	{display:none;}
+.bbs_view.edu .text_box				{padding-top:0;}
+
+.bbs_view .text_box .bg_gray	{background:#f5f5f5; padding:20px; border-radius:10px; margin:20px 0;}
+.bbs_view .text_box .text + .text {margin-top:20px;}
+.bbs_view .text_box .text:has(img){text-align:center;}
+
+ul.eduVideo > li			{border-bottom:solid 1px #ddd;}
+ul.eduVideo > li .edutit	{display:block; font:600 23px/35px "Open Sans", "Noto Sans KR", sans-serif;  color: #000; background: url('h4.png') no-repeat left 50%; padding: 20px; position:relative;}
+ul.eduVideo > li .edutit a	{display:inline-block; font:400 14px/20px "Open Sans","Noto Sans KR", sans-serif; color:#079ee2; border:solid 1px #079ee2; border-radius:30px; padding:5px 32px 5px 12px; background:url('link_on.png')no-repeat 85% 50%; margin:3px 0 0 10px; vertical-align:top; transition:all .2s;}
+ul.eduVideo > li .edutit a:focus,
+ul.eduVideo > li .edutit a:hover{color:#fff; background:#079ee2 url('link_w.png')no-repeat 85% 50%;}
+
+ul.eduVideo > li .video-container{padding-top:0; margin:0 0 30px;/*  display:none; */}
+ul.eduVideo > li .text			{padding:0 25px 30px; font:400 17px/27px "Open Sans","Noto Sans KR", sans-serif; color: #666;}
+ul.eduVideo > li .text.onair	{white-space: pre-line; word-break: break-word;} /*데이터 온에어 본문내용 줄바꿈 관련 처리 추가 (25-09-30)*/
+
+/* 비밀글 */
+div.secret								{width:80%; max-width:320px; margin:0 auto; text-align:center;}
+div.secret .img 						{margin-bottom:20px}
+div.secret .img img						{max-width:200px}
+div.secret .t_txt						{margin-bottom:10px; padding:0;}
+div.secret input[type="password"],
+div.secret input[type="text"]			{border:solid 1px #eee; padding:10px; height:41px; font:400 14px/21px  "Open Sans", "Noto Sans KR", sans-serif; color:#222; vertical-align:middle;}
+
+/* 공통 상세 */
+.bbs_view											{width: 100%; margin: 0 auto; border-top: 2px solid #222;}
+.bbs_view .top									{padding:30px 25px; border-bottom: 1px solid #ddd;}
+.bbs_view .top .t_box p.tit				{font:600 22px/34px "Open Sans","Noto Sans KR", sans-serif; color:#222; display: block; margin-bottom:6px;}
+.bbs_view .top .t_box p.tit::after		{display:none;}
+
+.bbs_view .top .t_box p						{font:500 16px/27px "Open Sans","Noto Sans KR", sans-serif; color: #666; display: inline-block; margin-right:9px; padding-right:12px; position:relative}
+.bbs_view .top .t_box p span				{display:inline-block; font-weight:600;  margin-right:7px;}
+.bbs_view .top .t_box p::after				{content: ''; width: 1px; height: 12px; background: #cdcdcd; display: inline-block; position:absolute; top:7px; right:0}
+.bbs_view .top .t_box p:last-child::after	{display: none;}
+
+.bbs_view .down_box						{display: block; width: 100%; padding:20px 25px; background: #f8f8fa;}
+.bbs_view .down_box p					{display: block;}
+.bbs_view .down_box p a					{transition: all .3s; font:500 16px/20px "Open Sans","Noto Sans KR", sans-serif; color: #666; display: block; margin-bottom: 8px; padding-left:40px; text-indent: -40px;}
+.bbs_view .down_box p:last-child a	{margin-bottom: 0;}
+.bbs_view .down_box p a:hover		{color: #079ee2;}
+.bbs_view .down_box p a::before		{border-radius:2px; transition:all .3s; content: ''; width:25px; height:25px; display:inline-block; vertical-align:text-top; margin-right: 13px; background: #666 url('down_icon.png') no-repeat 50% 49%;}
+.bbs_view .down_box p a:hover::before	{background: #079ee2 url('down_icon.png') no-repeat 50% 49%;}
+	
+.bbs_view .text_box				{display: block; width: 100%; padding: 40px 25px 60px; font:400 17px/27px "Open Sans","Noto Sans KR", sans-serif; color:#666}
+.bbs_view .text_box p			{font:400 17px/27px "Open Sans","Noto Sans KR", sans-serif;}
+
+/* 답변 */
+.bbs_view .answer_box				{border-top:solid 1px #ddd; padding:20px 25px 20px 50px; font:400 17px/27px "Open Sans","Noto Sans KR", sans-serif; background:#f9f9f9; position:relative;}
+.bbs_view .answer_box::before		{position:absolute; content:''; width:10px; height:10px; border-bottom:solid 1px #555; border-left:solid 1px #555; left:25px; top:25px;}
+.bbs_view .answer_box .ans_top		{overflow:hidden;}
+.bbs_view .answer_box .ans_top p	{float:left; font:600 17px/27px "Open Sans","Noto Sans KR", sans-serif; color:#333; margin-left:10px;}
+.bbs_view .answer_box .ans_top p.re	{color:#079ee2; margin:0}
+.bbs_view .answer_box .ans_top p.date{color:#666; font-size:15px; font-weight:400; padding-left:10px; position:relative;}
+.bbs_view .answer_box .ans_top p.date::before{position:absolute; content:''; width:1px; height:12px; background:#cdcdcd; left:0; top:8px;}
+.bbs_view .answer_box .tt_re		{font:500 17px/27px "Open Sans","Noto Sans KR", sans-serif; color:#333;}
+
+/* 다음글, 이전글 */
+ul.no_prev_next							{border-top:solid 1px #333; border-bottom:solid 1px #333;}
+ul.no_prev_next li							{padding:15px 20px; overflow:hidden;}
+ul.no_prev_next li.prev					{border-bottom:solid 1px #ddd;}
+ul.no_prev_next li strong				{font-weight:600; width:110px; float:left; line-height:30px;}
+ul.no_prev_next li.prev strong		{background:url('view_prev.png') no-repeat 100% 50%; }
+ul.no_prev_next li.next strong		{background:url('view_next.png') no-repeat 100% 50%; }
+ul.no_prev_next li a						{float:left; width:calc(100% - 110px); height:30px; font:500 17px/30px "Open Sans", "Noto Sans KR", sans-serif; display:inline-block;  color:#333; overflow:hidden;}
+ul.no_prev_next li a span				{padding-left:40px; display:inline-block; max-width:95%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+ul.no_prev_next .no-data				{padding-left:40px; display:inline-block; max-width:95%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;font:500 17px/30px "Open Sans", "Noto Sans KR", sans-serif; color:#888;}
+ul.no_prev_next li a:hover span,
+ul.no_prev_next li a:focus span		{text-decoration:underline;}
+
+.bbs_view .basic_btn						{margin-top:50px;}
+
+/* 페이지네이션 */
+.pagination											{text-align: center; margin-top: 50px;}
+.pagination > *										{display: inline-block; height: 25px; line-height: 25px; transition:all .2s;}
+.pagination a.direction							{width:25px; text-indent: -9999px;}
+.pagination a.direction.prev					{background: url('prev.png') no-repeat center center; margin-right: 5px;}
+.pagination a.direction.prev:focus,	
+.pagination a.direction.prev:hover			{background: url('prev_on.png') no-repeat center center;}
+.pagination a.direction.prev.end			{background: url('prev_end.png') no-repeat center center;}
+.pagination a.direction.prev.end:focus,
+.pagination a.direction.prev.end:hover	{background: url('prev_end_on.png') no-repeat center center;}
+
+.pagination a.direction.next					{background: url('next.png') no-repeat center center; margin-left: 5px;}
+.pagination a.direction.next:focus,	
+.pagination a.direction.next:hover			{background: url('next_on.png') no-repeat center center;}
+.pagination a.direction.next.end			{background: url('next_end.png') no-repeat center center;}
+.pagination a.direction.next.end:focus, 
+.pagination a.direction.next.end:hover	 {background: url('next_end_on.png') no-repeat center center;}
+
+.pagination a.num				{margin: 0 15px; font: 600 18px/32px "Open Sans","Noto Sans KR", sans-serif; color:#888;}
+.pagination a.num.active,
+.pagination a.num:hover,
+.pagination a.num:focus		{color:#079ee2;}
+}
